@@ -2027,7 +2027,23 @@
           <div class="br-panel-inner">
 
             <div class="br-field">
-              <label class="br-label" for="brMod">Mod<span class="req">*</span></label>
+              <label class="br-label" for="brType">Bug Report or Feedback?<span class="req">*</span></label>
+              <select class="br-select" id="brType">
+                <option value="Bug Report" selected>Bug Report</option>
+                <option value="Feedback">Feedback</option>
+              </select>
+            </div>
+
+            <div class="br-field">
+              <label class="br-label" for="brSubject">Mod or Tool?<span class="req">*</span></label>
+              <select class="br-select" id="brSubject">
+                <option value="Mod" selected>Mod</option>
+                <option value="Tool">Tool</option>
+              </select>
+            </div>
+
+            <div class="br-field">
+              <label class="br-label" for="brMod" id="brModLabel">Mod<span class="req">*</span></label>
               <select class="br-select" id="brMod" disabled>
                 <option value="">Loading mods…</option>
               </select>
@@ -2035,14 +2051,6 @@
                 <img id="brModPreviewImg" alt="">
                 <span id="brModPreviewName"></span>
               </div>
-            </div>
-
-            <div class="br-field">
-              <label class="br-label" for="brType">Bug Report or Feedback?<span class="req">*</span></label>
-              <select class="br-select" id="brType">
-                <option value="Bug Report" selected>Bug Report</option>
-                <option value="Feedback">Feedback</option>
-              </select>
             </div>
 
             <div class="br-field" id="brSeverityField">
@@ -2077,7 +2085,7 @@
             </div>
 
             <div class="br-field">
-              <label class="br-label" for="brTopology">Topology<span class="req">*</span></label>
+              <label class="br-label" for="brTopology" id="brTopologyLabel">Topology<span class="req">*</span></label>
               <select class="br-select" id="brTopology">
                 <option value="" disabled selected>Select a Topology…</option>
                 <option value="Singleplayer">Singleplayer</option>
@@ -2095,7 +2103,7 @@
             </div>
 
             <div class="br-field">
-              <label class="br-label" for="brVersion">Mod & Game Version<span class="opt"> (Optional)</span></label>
+              <label class="br-label" for="brVersion" id="brVersionLabel">Mod & Game Version<span class="opt"> (Optional)</span></label>
               <input class="br-input" id="brVersion" type="text" maxlength="100" placeholder="e.g. Game Version B42.20.2 // Mod Version 1.0.5">
             </div>
 
@@ -2665,12 +2673,20 @@
       'GTA Menu Theme': 'GMT',
       'Last of Us Menu Theme': 'LOUMT',
       'Nox Core': 'OBNC',
+      'Menu Theme Builder': 'menuthemebuilder',
+      'Project Calcoid': 'calculator',
+      'PZ Log Viewer': 'logviewer',
     };
 
     const brWrapper   = document.getElementById('brWrapper');
     const brToggle    = document.getElementById('brToggle');
     const brMod       = document.getElementById('brMod');
     const brType      = document.getElementById('brType');
+    const brSubject   = document.getElementById('brSubject');
+    const brModLabel  = document.getElementById('brModLabel');
+    const brTopologyLabel = document.getElementById('brTopologyLabel');
+    const brVersionLabel  = document.getElementById('brVersionLabel');
+    const brVersion   = document.getElementById('brVersion');
     const brSeverity  = document.getElementById('brSeverity');
     const brSeverityField = document.getElementById('brSeverityField');
     const brTopology  = document.getElementById('brTopology');
@@ -2684,6 +2700,7 @@
     const brStatus    = document.getElementById('brStatus');
 
     let brModsFetched = false;
+    let brLists = { Mod: [], Tool: [] };
     let brSession = null;
 
     let brTurnstileToken = '';
@@ -2702,21 +2719,72 @@
       try {
         const res  = await fetch(BOT_WORKER_URL + '/website/mods');
         const data = await res.json();
-        populateModSelect(data.mods ?? []);
+        brLists = { Mod: data.mods ?? [], Tool: data.tools ?? [] };
       } catch (e) {
-        populateModSelect([]);
+        brLists = { Mod: [], Tool: [] };
       }
+      populateModSelect();
     }
 
-    function populateModSelect(mods) {
-      if (!mods.length) {
-        brMod.innerHTML = '<option value="">Unable to Load Mod List</option>';
+    const BR_MOD_TOPOLOGIES = ['Singleplayer', 'Hosted Multiplayer', 'Dedicated Multiplayer'];
+
+    function renderTopology() {
+      const subject = brSubject.value;
+      const tool = subject === 'Tool' ? brLists.Tool.find(t => t.name === brMod.value) : null;
+      let options = BR_MOD_TOPOLOGIES;
+      let hint = 'Select a Topology…';
+      if (subject === 'Tool') {
+        options = tool ? (tool.platforms || []) : [];
+        hint = tool ? 'Select where you used it…' : 'Select a Tool first…';
+      }
+      brTopology.innerHTML = `<option value="" disabled selected>${hint}</option>` +
+        options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+      if (options.length === 1) brTopology.value = options[0];
+    }
+
+    const BR_SEVERITY_TEXT = {
+      Mod: {
+        Critical: 'Critical: Crashes / Freezes Game, Save Corruption, Data Loss',
+        High: 'High: Core Feature Broken, Mod Unusable',
+        Medium: 'Medium: Side Feature Broken, Mod Somewhat Usable',
+        Low: 'Low: Errors but Mod still Functions, Visual Issues',
+      },
+      Tool: {
+        Critical: 'Critical: Crashes / Freezes the Tool, Data Loss',
+        High: 'High: Core Feature Broken, Tool Unusable',
+        Medium: 'Medium: Side Feature Broken, Tool Somewhat Usable',
+        Low: 'Low: Errors but Tool still Functions, Visual Issues',
+      },
+    };
+
+    function populateModSelect() {
+      const subject = brSubject.value;
+      const list = brLists[subject];
+      brModPreview.classList.remove('show');
+      if (!list.length) {
+        brMod.innerHTML = `<option value="">Unable to Load ${subject} List</option>`;
+        brMod.disabled = true;
         return;
       }
-      brMod.innerHTML = '<option value="">Select a Mod…</option>' +
-        mods.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`).join('');
+      brMod.innerHTML = `<option value="">Select a ${subject}…</option>` +
+        list.map(m => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`).join('');
       brMod.disabled = false;
     }
+
+    function applySubject() {
+      const subject = brSubject.value;
+      brModLabel.innerHTML = subject + '<span class="req">*</span>';
+      brTopologyLabel.innerHTML = (subject === 'Tool' ? 'Where did you use it' : 'Topology') + '<span class="req">*</span>';
+      for (const opt of brSeverity.options) {
+        if (BR_SEVERITY_TEXT[subject][opt.value]) opt.textContent = BR_SEVERITY_TEXT[subject][opt.value];
+      }
+      brVersionLabel.innerHTML = (subject === 'Tool' ? 'Tool Version & Browser/System' : 'Mod & Game Version') + '<span class="opt"> (Optional)</span>';
+      brVersion.placeholder = subject === 'Tool' ? 'e.g. Version 1.0.2, Windows 11 or Chrome' : 'e.g. Game Version B42.20.2 // Mod Version 1.0.5';
+      populateModSelect();
+      renderTopology();
+    }
+
+    brSubject.addEventListener('change', applySubject);
 
     brType.addEventListener('change', () => {
       brSeverityField.style.display = brType.value === 'Feedback' ? 'none' : '';
@@ -2725,6 +2793,7 @@
     });
 
     brMod.addEventListener('change', () => {
+      if (brSubject.value === 'Tool') renderTopology();
       const slug = MOD_NAME_TO_SLUG[brMod.value];
       if (slug) {
         brModPreviewImg.src = 'img/' + slug + '.png';
@@ -2792,13 +2861,13 @@
         return showBrStatus('error', 'Sign in with Steam.');
       }
       if (!brMod.value) {
-        return showBrStatus('error', 'Select a Mod.');
+        return showBrStatus('error', 'Select a ' + brSubject.value + '.');
       }
       if (brType.value === 'Bug Report' && !brSeverity.value) {
         return showBrStatus('error', 'Select a Severity.');
       }
       if (!brTopology.value) {
-        return showBrStatus('error', 'Select a Topology.');
+        return showBrStatus('error', brSubject.value === 'Tool' ? 'Select where you used the Tool.' : 'Select a Topology.');
       }
       const title = document.getElementById('brTitle').value.trim();
       const description = document.getElementById('brDescription').value.trim();
@@ -2832,6 +2901,7 @@
         formData.append('token', brSession.token);
         formData.append('turnstileToken', turnstileToken);
         formData.append('mod', brMod.value);
+        formData.append('subject', brSubject.value);
         formData.append('reportType', brType.value);
         if (brType.value === 'Bug Report') formData.append('severity', brSeverity.value);
         formData.append('topology', brTopology.value);
