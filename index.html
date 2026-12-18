@@ -1282,7 +1282,7 @@
 
     function fitInkEdge() {
       var narrow = window.matchMedia('(max-width: 480px)').matches;
-      var MAX_EDGE = narrow ? 14 : 30;
+      var MAX_EDGE = narrow ? 14 : 16;
       var MIN_EDGE = narrow ? 8 : 12;
       var container = document.querySelector('.container');
       var heads = document.querySelectorAll('[class*="-card-wrapper"] > [class$="-toggle"]');
@@ -1300,6 +1300,7 @@
       var edge = Math.floor((container.clientWidth - need) / 2);
       edge = Math.max(MIN_EDGE, Math.min(MAX_EDGE, edge));
       root.style.setProperty('--ink-bw', edge + 'px');
+      root.style.setProperty('--ink-slice-card', Math.min(80, Math.round(edge * 5)));
     }
 
     var icons = document.querySelectorAll('.icon');

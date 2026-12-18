@@ -1515,6 +1515,7 @@
       --fs: 1.15;
       --tracking: 0.03em;
       --ink-slice: 55;
+      --ink-slice-card: 80;
       --ink-bw: 26px;
       --ink-slice-in: 25;
       --ink-bw-in: max(8px, calc(var(--ink-bw) * 0.4));
@@ -1525,14 +1526,14 @@
     .partners-card-wrapper, .impact-card-wrapper {
       border: var(--ink-bw) solid transparent;
       border-radius: 0;
-      border-image: url("../img/InkRoll.png") var(--ink-slice) fill / var(--ink-bw) stretch;
+      border-image: url("../img/InkRollSoft.png") var(--ink-slice-card) fill / var(--ink-bw) stretch;
       background: none;
     }
 
     .about-toggle, .steam-toggle, .gh-toggle, .br-toggle, .pz-toggle,
     .contact-toggle, .support-toggle, .partners-toggle, .impact-toggle {
       background: none;
-      padding: 8px 14px;
+      padding: 20px 14px;
       border-radius: 0;
     }
 
@@ -1551,15 +1552,23 @@
     .support-card-wrapper:has(> .support-toggle:hover),
     .partners-card-wrapper:has(> .partners-toggle:hover),
     .impact-card-wrapper:has(> .impact-toggle:hover) {
-      border-image-source: url("../img/InkRollHover.png");
+      border-image-source: url("../img/InkRollHoverSoft.png");
     }
 
     [class*="-card-wrapper"].ink-flip {
-      border-image-source: url("../img/InkRollFlip.png");
+      border-image-source: url("../img/InkRollFlipSoft.png");
     }
 
     [class*="-card-wrapper"].ink-flip:has(> [class$="-toggle"]:hover) {
-      border-image-source: url("../img/InkRollHoverFlip.png");
+      border-image-source: url("../img/InkRollHoverFlipSoft.png");
+    }
+
+    [class*="-card-wrapper"].open:not(.ink-flip) {
+      border-image-source: url("../img/InkRollHoverSoft.png");
+    }
+
+    [class*="-card-wrapper"].ink-flip.open {
+      border-image-source: url("../img/InkRollHoverFlipSoft.png");
     }
 
     .gh-panel, .mod-panel, .about-panel, .contact-panel, .partners-panel,
