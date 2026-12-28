@@ -300,6 +300,55 @@
 
     .gh-profile-link svg { fill: currentColor; }
 
+    .nn-card-wrapper {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .nn-toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      padding: 20px 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nn-toggle .arrow {
+      margin-left: auto;
+      opacity: 0.6;
+      font-size: calc(18px * var(--fs));
+      transition: opacity 0.15s, transform 0.2s;
+    }
+
+    .nn-card-wrapper.open .nn-toggle .arrow {
+      opacity: 1;
+      transform: rotate(90deg);
+    }
+
+    .nn-toggle:hover .arrow { opacity: 1; }
+
+    .nn-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .nn-card-wrapper.open .nn-panel { max-height: 300px; }
+
+    .nn-panel-inner {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      font-size: calc(12px * var(--fs));
+      color: #c4c4c4;
+      line-height: 1.5;
+    }
+
     .gh-event {
       display: flex;
       align-items: flex-start;
@@ -1521,8 +1570,8 @@
       --ink-bw-in: max(8px, calc(var(--ink-bw) * 0.4));
     }
 
-    .about-card-wrapper, .steam-card-wrapper, .gh-card-wrapper, .br-card-wrapper,
-    .pz-card-wrapper, .contact-card-wrapper, .support-card-wrapper,
+    .nn-card-wrapper, .about-card-wrapper, .steam-card-wrapper, .gh-card-wrapper,
+    .br-card-wrapper, .pz-card-wrapper, .contact-card-wrapper, .support-card-wrapper,
     .partners-card-wrapper, .impact-card-wrapper {
       border: var(--ink-bw) solid transparent;
       border-radius: 0;
@@ -1530,19 +1579,20 @@
       background: none;
     }
 
-    .about-toggle, .steam-toggle, .gh-toggle, .br-toggle, .pz-toggle,
+    .nn-toggle, .about-toggle, .steam-toggle, .gh-toggle, .br-toggle, .pz-toggle,
     .contact-toggle, .support-toggle, .partners-toggle, .impact-toggle {
       background: none;
       padding: 20px 14px;
       border-radius: 0;
     }
 
-    .about-toggle:hover, .steam-toggle:hover, .gh-toggle:hover, .br-toggle:hover,
-    .pz-toggle:hover, .contact-toggle:hover, .support-toggle:hover,
+    .nn-toggle:hover, .about-toggle:hover, .steam-toggle:hover, .gh-toggle:hover,
+    .br-toggle:hover, .pz-toggle:hover, .contact-toggle:hover, .support-toggle:hover,
     .partners-toggle:hover, .impact-toggle:hover {
       background: none;
     }
 
+    .nn-card-wrapper:has(> .nn-toggle:hover),
     .about-card-wrapper:has(> .about-toggle:hover),
     .steam-card-wrapper:has(> .steam-toggle:hover),
     .gh-card-wrapper:has(> .gh-toggle:hover),
@@ -1571,7 +1621,7 @@
       border-image-source: url("../img/InkRollHoverFlipSoft.png");
     }
 
-    .gh-panel, .mod-panel, .about-panel, .contact-panel, .partners-panel,
+    .nn-panel, .gh-panel, .mod-panel, .about-panel, .contact-panel, .partners-panel,
     .impact-panel, .support-panel, .pz-panel, .br-panel {
       background: none;
       border-top: 0;
