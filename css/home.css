@@ -336,7 +336,7 @@
       transition: max-height 0.4s ease;
     }
 
-    .nn-card-wrapper.open .nn-panel { max-height: 300px; }
+    .nn-card-wrapper.open .nn-panel { max-height: 1200px; }
 
     .nn-panel-inner {
       padding: 10px 12px 12px;
@@ -348,6 +348,197 @@
       color: #c4c4c4;
       line-height: 1.5;
     }
+
+    .nn-join {
+      --ink-bw: 16px;
+      --ink-bw-sm: 4px;
+      --ink-bw-banner: 8px;
+      text-align: left;
+      font-size: 16px;
+      color: #e0e0e0;
+      letter-spacing: 0.03em;
+    }
+
+    @media (max-width: 480px) {
+      .nn-join { --ink-bw: 12px; --ink-bw-sm: 3px; --ink-bw-banner: 6px; }
+    }
+
+    .nn-join .nn-steam-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.05rem;
+      width: 100%;
+      padding: 0.1rem 1rem;
+      border: var(--ink-bw-banner) solid transparent;
+      border-image: url("../img/InkRollBlue.png") var(--ink-slice-card) fill / var(--ink-bw-banner) stretch;
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nn-join .nn-steam-banner:hover {
+      border-image-source: url("../img/InkRollBlueHover.png");
+    }
+
+    .nn-join .nn-steam-banner img {
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .nn-join .nn-banner-sub {
+      color: #b8d4ea;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    .nn-join .nn-collapsible {
+      border: var(--ink-bw) solid transparent;
+      border-image: url("../img/InkRollSoft.png") var(--ink-slice-card) fill / var(--ink-bw) stretch;
+    }
+
+    .nn-join .nn-collapsible:hover {
+      border-image-source: url("../img/InkRollSoftHover.png");
+    }
+
+    .nn-join .nn-collapsible-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      background: none;
+      border: 0;
+      color: #e0e0e0;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .nn-join .nn-collapsible .arrow {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      opacity: 0.6;
+      transition: opacity 0.2s, transform 0.35s ease;
+    }
+
+    .nn-join .nn-collapsible.open .arrow {
+      opacity: 1;
+      transform: rotate(90deg);
+    }
+
+    .nn-join .nn-collapsible-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.55s ease;
+    }
+
+    .nn-join .nn-collapsible.open .nn-collapsible-body {
+      max-height: 420px;
+    }
+
+    .nn-join .nn-collapsible-inner {
+      padding: calc(6px + 0.9rem) 1.25rem 1.1rem;
+      background: url("../img/chalk-divider.png") top center / 100% 6px no-repeat;
+    }
+
+    .nn-join .nn-field + .nn-field {
+      margin-top: 0.75rem;
+      padding-top: calc(6px + 0.75rem);
+      background: url("../img/chalk-divider.png") top center / 100% 6px no-repeat;
+    }
+
+    .nn-join .nn-label {
+      display: block;
+      color: #888888;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .nn-join .nn-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nn-join code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.95rem;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #e0e0e0;
+      overflow-wrap: anywhere;
+    }
+
+    .nn-join .nn-copy {
+      flex: 0 0 auto;
+      display: inline-block;
+      padding: calc(var(--ink-bw-sm) + 0.1rem) calc(var(--ink-bw-sm) + 0.6rem);
+      background: none;
+      border: var(--ink-bw-sm) solid transparent;
+      border-image: url("../img/InkRollGrey.png") var(--ink-slice-card) fill / var(--ink-bw-sm) stretch;
+      color: #e0e0e0;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .nn-join .nn-copy:hover {
+      border-image-source: url("../img/InkRollGreyHover.png");
+    }
+
+    .nn-join ol {
+      margin: 0;
+      padding-left: 1.35rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .nn-join li + li { margin-top: 0.4rem; }
+
+    .nn-join .nn-hint {
+      color: #888888;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin: 0.75rem 0 0;
+    }
+
+    .nn-join .nn-partner {
+      text-align: center;
+    }
+
+    .nn-join .nn-partner-credit {
+      color: #888888;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.6rem;
+    }
+
+    .nn-join .nn-partner-banner,
+    .nn-join .nn-partner-banner img {
+      display: block;
+      width: 100%;
+    }
+
+    .nn-join .nn-partner-banner img { height: auto; }
 
     .gh-event {
       display: flex;
