@@ -365,10 +365,15 @@
 
     .nn-join .nn-sub {
       color: #888888;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       line-height: 1.35;
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
       text-align: center;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .nn-join .nn-sub { white-space: normal; font-size: 0.68rem; }
     }
 
     .nn-join .nn-steam-banner {
@@ -534,7 +539,7 @@
 
     .nn-join .nn-partner-credit {
       color: #888888;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       line-height: 1.35;
       letter-spacing: 0.04em;
       margin: 0 0 0.6rem;
