@@ -2,6 +2,8 @@
 *.js
 !json/supporters.js
 !MenuThemeBuilder/js/*.js
+!CharacterTileBuilder/js/*.js
+!CharacterTileBuilder/vendor/pyodide/pyodide.js
 
 /drafts
 __pycache__/
