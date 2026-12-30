@@ -363,6 +363,14 @@
       .nn-join { --ink-bw: 12px; --ink-bw-sm: 3px; --ink-bw-banner: 6px; }
     }
 
+    .nn-join .nn-sub {
+      color: #888888;
+      font-size: 0.8rem;
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
     .nn-join .nn-steam-banner {
       display: flex;
       flex-direction: column;
