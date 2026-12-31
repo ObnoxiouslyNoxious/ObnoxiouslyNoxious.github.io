@@ -21,18 +21,18 @@
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" x="0" y="0" width="228.77282484984482" height="8" fill="#000080"/>
-                    <rect mask="url(#languages-bar)" x="228.77282484984482" y="0" width="112.14670344280071" height="8" fill="#3572A5"/>
-                    <rect mask="url(#languages-bar)" x="340.91952829264557" y="0" width="72.4256327539375" height="8" fill="#e34c26"/>
-                    <rect mask="url(#languages-bar)" x="413.34516104658303" y="0" width="44.102146426895" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="457.4473074734781" y="0" width="2.5526925265219624" height="8" fill="#663399"/>
+                    <rect mask="url(#languages-bar)" x="0" y="0" width="225.6177611977389" height="8" fill="#f1e05a"/>
+                    <rect mask="url(#languages-bar)" x="225.6177611977389" y="0" width="105.80630372629865" height="8" fill="#3572A5"/>
+                    <rect mask="url(#languages-bar)" x="331.42406492403757" y="0" width="90.08310467414368" height="8" fill="#000080"/>
+                    <rect mask="url(#languages-bar)" x="421.50716959818124" y="0" width="28.938436614186706" height="8" fill="#e34c26"/>
+                    <rect mask="url(#languages-bar)" x="450.4456062123679" y="0" width="9.554393787632053" height="8" fill="#663399"/>
                 </svg>
                 <div class="field center horizontal-wrap fill-width">
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                            <path fill="#000080" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                            <path fill="#f1e05a" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                         </svg>
-                        Lua
+                        JavaScript
                     </div>
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
@@ -42,15 +42,15 @@
                     </div>
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                            <path fill="#e34c26" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                            <path fill="#000080" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                         </svg>
-                        HTML
+                        Lua
                     </div>
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                            <path fill="#f1e05a" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                            <path fill="#e34c26" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                         </svg>
-                        JavaScript
+                        HTML
                     </div>
                     <div class="field center no-wrap language">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
